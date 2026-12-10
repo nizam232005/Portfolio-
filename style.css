@@ -1289,3 +1289,50 @@ section {
     font-size: var(--text-xs);
   }
 }
+
+/* ===== Mobile Nav & Hero CTA Fix ===== */
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .nav__links {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: auto;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    padding: 1.75rem 1.5rem;
+    background-color: #0d1117;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+    z-index: 999;
+  }
+
+  [data-theme="light"] .nav__links {
+    background-color: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+
+  .hero__cta .btn {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.9rem;
+  }
+}
