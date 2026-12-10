@@ -9,16 +9,21 @@
    PORTFOLIO CONFIGURATION DATA
    ============================================ */
 
+/* ============================================
+   PORTFOLIO CONFIGURATION DATA
+   ============================================ */
+
 const PORTFOLIO_DATA = {
   profile: {
     name: "Mohammed Nizam V N",
     username: "nizam",
     role: "AI & Backend Engineer",
     tagline: "building production-minded ai systems, rag pipelines, and python apis",
+    resumeUrl: "resume.pdf", // Place resume.pdf in your root folder, or paste a public Google Drive link
     bio: [
-      "Final-year B.Tech student in Artificial Intelligence & Data Science (8.0 CGPA) specializing in LLM workflows, retrieval-augmented generation, computer vision, and Python backend systems.",
+      "Final-year B.Tech student in Artificial Intelligence & Data Science (8.0 CGPA) at Royal College of Engineering & Technology (KTU), specializing in LLM workflows, retrieval-augmented generation, computer vision, and Python backend systems.",
       "I focus on taking models beyond notebooks into reliable applications — from asynchronous RAG APIs backed by Qdrant to multi-food detection engines and two-stage content moderation pipelines.",
-      "Published an IJSRD survey paper on Explainable AI for DeepFake Detection, completed a software internship at Sysslan IT Solutions, and actively build open-source AI tools."
+      "Published a survey paper in IJSRD on Explainable AI for DeepFake Detection, completed a software internship at Sysslan IT Solutions, and actively build open-source AI tools."
     ],
     availability: "Open to AI/ML & Python Internships"
   },
@@ -64,7 +69,7 @@ const PORTFOLIO_DATA = {
       description: "A semantic feedback analysis engine that resolves messy product catalog names and retrieves customer sentiment insights across large review datasets.",
       highlights: "Fuzzy string matching to reconcile database product mismatches, dense vector indexing with FAISS, and low-latency aspect summarization via Groq LLM.",
       tech: ["Python", "FAISS", "Groq API", "Sentence Transformers", "Fuzzy Matching", "Pandas"],
-      githubUrl: "https://github.com/nizam232005", // Replace with exact repo slug if public
+      githubUrl: "https://github.com/nizam232005",
       tagColorClass: "tag--green"
     },
     {
@@ -74,6 +79,33 @@ const PORTFOLIO_DATA = {
       tech: ["Python", "Scikit-learn", "NLP", "LLM API", "YouTube Data API"],
       githubUrl: "https://github.com/nizam232005/comment-moderator",
       tagColorClass: "tag--warm"
+    }
+  ],
+
+  experience: [
+    {
+      title: "Published Survey Paper — Explainable AI for DeepFake Detection",
+      organization: "International Journal for Scientific Research & Development (IJSRD)",
+      period: "2026 · Research Publication",
+      description: "Authored and published a comparative survey analyzing deepfake detection architectures (VGG-16, ResNet-50, Inception V3) alongside interpretability techniques such as Network Dissection across Celeb-DF and CelebAMask-HQ benchmarks.",
+      tags: ["Explainable AI", "DeepFake Detection", "Computer Vision", "IJSRD"],
+      tagColorClass: "tag--warm"
+    },
+    {
+      title: "Software & AI Development Intern",
+      organization: "Sysslan IT Solutions",
+      period: "Concluded Jul 2026 · Internship",
+      description: "Built and tested Python-based backend modules and data workflows in a production development environment, collaborating on clean API design, debugging, and iterative feature delivery.",
+      tags: ["Python", "Backend Development", "API Integration", "Git"],
+      tagColorClass: ""
+    },
+    {
+      title: "1st Place — AI Hunt & 2nd Prize — Traditional Game Generation",
+      organization: "Cognito 2025 & AI Onam Week 2026 · RCET",
+      period: "2025 – 2026 · Competitions & Leadership",
+      description: "Secured 1st place out of 15 teams in the AI Hunt technical competition at Cognito 2025, won 2nd Prize in Traditional Game Generation at AI Onam Week 2026, and served as Student Coordinator for the Algo Pitch 2025 Ideathon.",
+      tags: ["AI Hunt Winner", "Generative AI", "Event Coordination"],
+      tagColorClass: "tag--green"
     }
   ],
 
