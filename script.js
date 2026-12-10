@@ -2,6 +2,10 @@
    Mohammed Nizam V N — Portfolio Scripts
    ============================================ */
 
+/* ============================================
+   Mohammed Nizam V N — Portfolio Scripts
+   ============================================ */
+
 (function () {
   'use strict';
 
@@ -18,13 +22,29 @@
     if (logoMarkEl) logoMarkEl.textContent = data.profile.username.charAt(0).toUpperCase();
     if (logoNameEl) logoNameEl.textContent = data.profile.username;
 
-    // 3. Hero content
+    // 3. Hero content & CV CTA
     const heroNameEl = document.getElementById('heroName');
     const heroTaglineEl = document.getElementById('heroTagline');
     const availabilityEl = document.getElementById('availabilityText');
+    const heroCtaEl = document.querySelector('.hero__cta');
+
     if (heroNameEl) heroNameEl.innerHTML = data.profile.name.replace(" ", "<br>");
     if (heroTaglineEl) heroTaglineEl.textContent = data.profile.tagline;
     if (availabilityEl) availabilityEl.textContent = data.profile.availability;
+
+    if (heroCtaEl && data.profile.resumeUrl && !document.getElementById('heroResumeBtn')) {
+      const resumeBtn = document.createElement('a');
+      resumeBtn.id = 'heroResumeBtn';
+      resumeBtn.href = data.profile.resumeUrl;
+      resumeBtn.target = '_blank';
+      resumeBtn.rel = 'noopener noreferrer';
+      resumeBtn.className = 'btn btn--outline';
+      resumeBtn.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      `;
+      heroCtaEl.appendChild(resumeBtn);
+    }
 
     // 4. About content (Bio paragraphs)
     const aboutTextEl = document.getElementById('aboutText');
@@ -76,7 +96,35 @@
       }).join('');
     }
 
-    // 7. Skills content
+    // 7. Experience, Research & Honors content
+    const experienceEl = document.getElementById('experienceList');
+    if (experienceEl && Array.isArray(data.experience)) {
+      experienceEl.innerHTML = data.experience.map(item => {
+        const colorClass = item.tagColorClass ? ` ${item.tagColorClass}` : '';
+        const tags = item.tags.map(tag => `<span class="tag${colorClass}">${tag}</span>`).join('');
+
+        return `
+          <article class="project-card reveal">
+            <div class="project-card__header">
+              <h3 class="project-card__name">${item.title}</h3>
+              <span class="tag${colorClass}">${item.period}</span>
+            </div>
+
+            <div class="project-card__highlights">
+              <p><strong>${item.organization}</strong></p>
+            </div>
+
+            <p class="project-card__desc">${item.description}</p>
+
+            <div class="project-card__stack">
+              ${tags}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 8. Skills content
     const skillsEl = document.getElementById('skillsGrid');
     if (skillsEl) {
       skillsEl.innerHTML = data.skills.map((grp, index) => {
@@ -94,7 +142,7 @@
       }).join('');
     }
 
-    // 8. Contact links
+    // 9. Contact links
     const contactLinksEl = document.getElementById('contactLinks');
     if (contactLinksEl) {
       contactLinksEl.innerHTML = `
@@ -115,7 +163,7 @@
       `;
     }
 
-    // 9. Footer Text
+    // 10. Footer Text
     const footerTextEl = document.getElementById('footerText');
     if (footerTextEl) {
       footerTextEl.innerHTML = `
@@ -149,7 +197,6 @@
     setTheme(current === 'dark' ? 'light' : 'dark');
   });
 
-  // Sync with system changes
   window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
     if (!localStorage.getItem('theme')) {
       setTheme(e.matches ? 'light' : 'dark');
@@ -166,7 +213,6 @@
     burger.setAttribute('aria-expanded', isOpen);
   });
 
-  // Close mobile nav on link click
   navLinks.querySelectorAll('.nav__link').forEach(link => {
     link.addEventListener('click', () => {
       burger.classList.remove('open');
@@ -177,20 +223,17 @@
 
   // ---- Scrolled Nav State ----
   const nav = document.getElementById('nav');
-  let lastScrollY = 0;
 
   function onScroll() {
-    const scrollY = window.scrollY;
-    if (scrollY > 40) {
+    if (window.scrollY > 40) {
       nav.classList.add('scrolled');
     } else {
       nav.classList.remove('scrolled');
     }
-    lastScrollY = scrollY;
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll(); // Initial check
+  onScroll();
 
   // ---- Active Nav Link Highlighting ----
   const sections = document.querySelectorAll('section[id]');
@@ -214,11 +257,9 @@
 
   // ---- Scroll Reveal ----
   const revealEls = document.querySelectorAll('.reveal');
-
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (prefersReducedMotion) {
-    // Show everything immediately
     revealEls.forEach(el => el.classList.add('visible'));
   } else {
     const revealObserver = new IntersectionObserver(
@@ -242,7 +283,6 @@
   if (terminalBody) {
     const lines = terminalBody.querySelectorAll('.terminal__line');
 
-    // Text content for each line
     const lineTexts = [
       { text: 'initializing portfolio...', delay: 300 },
       { text: `loading: ${PORTFOLIO_DATA.profile.username}.profile`, delay: 200 },
@@ -250,7 +290,6 @@
     ];
 
     if (prefersReducedMotion) {
-      // Show all lines immediately with full text
       lines.forEach((line, i) => {
         line.classList.add('visible');
         const typableSpan = line.querySelector('[data-type]');
@@ -259,7 +298,6 @@
         }
       });
     } else {
-      // Typing animation
       async function typeTerminal() {
         for (let i = 0; i < lines.length; i++) {
           const line = lines[i];
@@ -280,13 +318,11 @@
           await sleep(lineTexts[i].delay);
         }
 
-        // Add blinking cursor on last line
         if (lines.length > 0) {
           lines[lines.length - 1].classList.add('typing');
         }
       }
 
-      // Small delay before starting
       setTimeout(typeTerminal, 600);
     }
   }
